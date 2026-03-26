@@ -1,0 +1,37 @@
+# Airflow additional requirements for SURIMI DataLab
+
+# MinIO client
+minio==7.2.14
+
+# Trino database connector
+trino==0.330.0
+
+# PostgreSQL adapter (has pre-built wheels for Python 3.12)
+psycopg2-binary==2.9.10
+
+# Data processing (latest versions with pre-built wheels for Python 3.12 ARM64)
+pandas==2.2.3
+pyarrow==18.1.0
+
+# HTTP requests
+requests==2.32.3
+
+# YAML parsing
+PyYAML==6.0.2
+
+# Character encoding detection
+chardet==5.2.0
+
+# Airflow FAB auth manager (restores user/role CLI)
+apache-airflow-providers-fab>=1.4.0
+
+# DataHub SDK for metadata management
+acryl-datahub>=0.14.1.4
+
+# Geospatial data processing (shapefile support)
+# Use binary wheels to avoid GDAL compilation
+# GDAL==3.8.4
+geopandas>=0.14.0
+fiona>=1.9.6
+shapely>=2.0.0
+pyproj>=3.6.0

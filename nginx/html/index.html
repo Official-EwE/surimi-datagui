@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SURIMI Data Platform</title>
+    <style>
+      :root {
+        --ink: #333333;
+        --muted: #666666;
+        --brand: #c40f14;
+        --brand-dark: #c62427;
+        --brand-soft: #f15852;
+        --surface: #ffffff;
+        --backdrop: #eef3f4;
+        --shadow: rgba(58, 29, 13, 0.12);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        font-family: "Montserrat", "Helvetica Neue", Arial, sans-serif;
+        color: var(--ink);
+        background: linear-gradient(180deg, #ffffff 0%, #f7f7f7 40%, #eef3f4 100%);
+      }
+
+      .page {
+        position: relative;
+        overflow: hidden;
+      }
+
+      .page::before,
+      .page::after {
+        content: "";
+        position: absolute;
+        border-radius: 24px;
+        opacity: 0.5;
+        z-index: 0;
+      }
+
+      .page::before {
+        width: 360px;
+        height: 220px;
+        background: linear-gradient(135deg, rgba(196, 15, 20, 0.18), transparent 70%);
+        top: 40px;
+        right: -80px;
+        animation: drift 18s ease-in-out infinite;
+      }
+
+      .page::after {
+        width: 320px;
+        height: 200px;
+        background: linear-gradient(135deg, rgba(196, 36, 39, 0.2), transparent 70%);
+        bottom: 30px;
+        left: -60px;
+        animation: drift 20s ease-in-out infinite reverse;
+      }
+
+      header {
+        padding: 80px 9vw 40px;
+        position: relative;
+        z-index: 1;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        margin-bottom: 24px;
+      }
+
+      .brand img {
+        height: 140px;
+        width: auto;
+      }
+
+      h1 {
+        font-size: clamp(2.2rem, 3.4vw, 3.6rem);
+        letter-spacing: 0.01em;
+        margin: 0 0 10px;
+      }
+
+      .tagline {
+        font-size: 1.2rem;
+        max-width: 640px;
+        color: var(--muted);
+        margin: 0 0 28px;
+      }
+
+      .cta {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        padding: 12px 20px;
+        background: var(--brand);
+        color: #ffffff;
+        text-decoration: none;
+        border-radius: 999px;
+        font-size: 0.95rem;
+        box-shadow: 0 12px 24px var(--shadow);
+        transition: transform 0.25s ease, box-shadow 0.25s ease;
+      }
+
+      .cta:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 16px 32px var(--shadow);
+      }
+
+      main {
+        padding: 0 9vw 80px;
+        position: relative;
+        z-index: 1;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 20px;
+      }
+
+      .card {
+        background: var(--surface);
+        border: 1px solid rgba(0, 0, 0, 0.06);
+        border-radius: 20px;
+        padding: 20px;
+        box-shadow: 0 10px 24px var(--shadow);
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        min-height: 190px;
+        transform: translateY(20px);
+        opacity: 0;
+        animation: rise 0.8s ease forwards;
+        position: relative;
+      }
+
+      .card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        height: 4px;
+        width: 100%;
+        background: var(--brand);
+        border-radius: 20px 20px 0 0;
+      }
+
+      .card:nth-child(2) {
+        animation-delay: 0.08s;
+      }
+
+      .card:nth-child(3) {
+        animation-delay: 0.16s;
+      }
+
+      .card:nth-child(4) {
+        animation-delay: 0.24s;
+      }
+
+      .card h2 {
+        margin: 0;
+        font-size: 1.1rem;
+        letter-spacing: 0.02em;
+      }
+
+      .card p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 0.95rem;
+      }
+
+      .pill {
+        align-self: flex-start;
+        padding: 4px 10px;
+        border-radius: 999px;
+        font-size: 0.75rem;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        background: rgba(196, 15, 20, 0.12);
+        color: var(--brand-dark);
+      }
+
+      .card a {
+        margin-top: auto;
+        font-size: 0.92rem;
+        color: var(--brand);
+        text-decoration: none;
+        font-weight: 600;
+      }
+
+      .card a:hover {
+        text-decoration: underline;
+      }
+
+      .footer {
+        margin-top: 50px;
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+
+      .footer strong {
+        color: var(--ink);
+      }
+
+      @keyframes rise {
+        to {
+          transform: translateY(0);
+          opacity: 1;
+        }
+      }
+
+      @keyframes drift {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(18px);
+        }
+      }
+
+      @media (max-width: 720px) {
+        header {
+          padding: 64px 7vw 32px;
+        }
+
+        main {
+          padding: 0 7vw 64px;
+        }
+
+        .tagline {
+          font-size: 1.05rem;
+        }
+      }
+    </style>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css?family=Montserrat:300,400,500,600,700&display=swap"
+    />
+  </head>
+  <body>
+    <div class="page">
+      <header>
+        <div class="brand">
+          <img src="SURIMI_col_logo.png" alt="SURIMI logo" />
+          <div>
+            <h1>SURIMI Data GUI</h1>
+            <p class="tagline">
+              Access the SURIMI data services from one place.
+            </p>
+          </div>
+        </div>
+        <a class="cta" href="https://datahub.surimi.konnecta.io">Start exploring dashboards</a>
+      </header>
+      <main>
+        <div class="grid">
+          <div class="card">
+            <span class="pill">Dashboards</span>
+            <h2>Data User Interface</h2>
+            <p>Build dashboards and share curated views with stakeholders.</p>
+            <a href="https://superset.surimi.konnecta.io">Open</a>
+            <a href="https://superset.apache.org/docs/intro" target="_blank">Documentation ↗</a>
+          </div>
+          <div class="card">
+            <span class="pill">Metadata</span>
+            <h2>Data Catalogue</h2>
+            <p>Discover datasets, lineage, and ownership across the platform.</p>
+            <a href="https://datahub.surimi.konnecta.io">Open</a>
+            <a href="https://datahubproject.io/docs/" target="_blank">Documentation ↗</a>
+          </div>
+          <div class="card">
+            <span class="pill">Notebooks</span>
+            <h2>Data Analysis for Experts</h2>
+            <p>Explore datasets and prototype transformations.</p>
+            <a href="https://jupyter.surimi.konnecta.io">Open</a>
+            <a href="https://docs.jupyter.org/en/latest/" target="_blank">Documentation ↗</a>
+          </div>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>

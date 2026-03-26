@@ -1,0 +1,11 @@
+__pycache__/
+logs/
+*.log
+.env
+.env.*
+.venv/
+venv/
+airflow/logs/
+airflow/logs/scheduler/latest
+data
+.ipynb_checkpoints/

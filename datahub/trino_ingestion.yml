@@ -1,0 +1,26 @@
+source:
+  type: trino
+  config:
+    host_port: 'trino:8080'
+    database: hive
+    include_views: true
+    include_tables: true
+    schema_pattern:
+      allow:
+        - ".*"
+      deny:
+        - "(?i).*information_schema.*"
+    profiling:
+      enabled: true
+      profile_table_level_only: true
+    stateful_ingestion:
+      enabled: true
+    username: admin
+    options:
+      connect_args:
+        http_scheme: http
+
+sink:
+  type: datahub-rest
+  config:
+    server: 'http://datahub-gms:8080'

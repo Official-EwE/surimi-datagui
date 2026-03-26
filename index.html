@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SURIMI DataLab - Data Infrastructure Platform</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f3460 0%, #16213e 100%);
+            color: #e0e0e0;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 60px;
+            animation: fadeInDown 0.8s ease;
+        }
+        
+        .logo {
+            font-size: 2.5em;
+            font-weight: bold;
+            background: linear-gradient(135deg, #00d4ff, #0099ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+        }
+        
+        .tagline {
+            font-size: 1.2em;
+            color: #aaa;
+            margin-bottom: 20px;
+        }
+        
+        .badge {
+            display: inline-block;
+            background: rgba(0, 150, 255, 0.2);
+            border: 1px solid #0099ff;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            margin: 5px;
+            color: #00d4ff;
+        }
+        
+        .hero {
+            background: rgba(0, 0, 0, 0.3);
+            border: 2px solid rgba(0, 150, 255, 0.3);
+            border-radius: 12px;
+            padding: 40px;
+            margin-bottom: 50px;
+            text-align: center;
+            animation: fadeInUp 0.8s ease 0.2s both;
+        }
+        
+        .hero h2 {
+            font-size: 2em;
+            margin-bottom: 20px;
+            color: #00d4ff;
+        }
+        
+        .hero p {
+            font-size: 1.1em;
+            margin-bottom: 30px;
+            color: #bbb;
+        }
+        
+        .quick-links {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 50px;
+        }
+        
+        .link-card {
+            background: linear-gradient(135deg, rgba(0, 100, 200, 0.2), rgba(0, 150, 255, 0.1));
+            border: 1px solid rgba(0, 200, 255, 0.3);
+            padding: 30px;
+            border-radius: 12px;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            animation: fadeInUp 0.8s ease backwards;
+        }
+        
+        .link-card:nth-child(1) { animation-delay: 0.3s; }
+        .link-card:nth-child(2) { animation-delay: 0.4s; }
+        .link-card:nth-child(3) { animation-delay: 0.5s; }
+        .link-card:nth-child(4) { animation-delay: 0.6s; }
+        .link-card:nth-child(5) { animation-delay: 0.7s; }
+        .link-card:nth-child(6) { animation-delay: 0.8s; }
+        
+        .link-card:hover {
+            border-color: #00d4ff;
+            box-shadow: 0 0 20px rgba(0, 212, 255, 0.3);
+            transform: translateY(-5px);
+        }
+        
+        .link-card .icon {
+            font-size: 2em;
+            margin-bottom: 15px;
+        }
+        
+        .link-card h3 {
+            color: #00d4ff;
+            margin-bottom: 10px;
+        }
+        
+        .link-card p {
+            color: #aaa;
+            font-size: 0.9em;
+        }
+        
+        .link-card a {
+            color: #00d4ff;
+            text-decoration: none;
+            font-weight: bold;
+            margin-top: 15px;
+            display: inline-block;
+        }
+        
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+        
+        .feature {
+            background: rgba(0, 0, 0, 0.4);
+            border-left: 4px solid #00d4ff;
+            padding: 25px;
+            border-radius: 8px;
+            animation: fadeInUp 0.8s ease backwards;
+        }
+        
+        .feature:nth-child(1) { animation-delay: 0.4s; }
+        .feature:nth-child(2) { animation-delay: 0.5s; }
+        .feature:nth-child(3) { animation-delay: 0.6s; }
+        .feature:nth-child(4) { animation-delay: 0.7s; }
+        .feature:nth-child(5) { animation-delay: 0.8s; }
+        .feature:nth-child(6) { animation-delay: 0.9s; }
+        
+        .feature h3 {
+            color: #00d4ff;
+            margin-bottom: 10px;
+        }
+        
+        .feature p {
+            color: #aaa;
+            font-size: 0.95em;
+        }
+        
+        .info-section {
+            background: rgba(0, 100, 200, 0.1);
+            border: 1px solid rgba(0, 150, 255, 0.2);
+            padding: 30px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+        }
+        
+        .info-section h2 {
+            color: #00d4ff;
+            margin-bottom: 20px;
+            font-size: 1.5em;
+        }
+        
+        .info-section ul {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .info-section li {
+            padding: 10px 0;
+            padding-left: 25px;
+            position: relative;
+            color: #bbb;
+        }
+        
+        .info-section li:before {
+            content: "▸";
+            position: absolute;
+            left: 0;
+            color: #00d4ff;
+        }
+        
+        footer {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(0, 150, 255, 0.2);
+            color: #666;
+            margin-top: 60px;
+        }
+        
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        code {
+            background: rgba(0, 0, 0, 0.5);
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            color: #00ff88;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">🧬 SURIMI DataLab</div>
+            <p class="tagline">Data Infrastructure Platform for the SURIMI Project</p>
+            <div>
+                <span class="badge">EDITO Platform</span>
+                <span class="badge">European Commission</span>
+                <span class="badge">Healthcare Data</span>
+            </div>
+        </header>
+        
+        <section class="hero">
+            <h2>Welcome to SURIMI DataLab</h2>
+            <p>A comprehensive data infrastructure platform combining CSV ingestion, metadata management, analytics, and orchestration into one unified system.</p>
+            <p>Built on the EDITO platform, enabling seamless healthcare data interoperability for the SURIMI project.</p>
+        </section>
+        
+        <section>
+            <h2 style="text-align: center; margin-bottom: 40px; color: #00d4ff;">Access the Platform</h2>
+            <div class="quick-links">
+                <div class="link-card">
+                    <div class="icon">📦</div>
+                    <h3>MinIO Console</h3>
+                    <p>Object storage & file browser</p>
+                    <a href="http://localhost:9001" target="_blank">http://localhost:9001</a>
+                    <p style="font-size: 0.85em; color: #666; margin-top: 10px;">minioadmin / minioadmin</p>
+                </div>
+                
+                <div class="link-card">
+                    <div class="icon">🔍</div>
+                    <h3>Trino</h3>
+                    <p>SQL query engine</p>
+                    <a href="http://localhost:8080" target="_blank">http://localhost:8080</a>
+                    <p style="font-size: 0.85em; color: #666; margin-top: 10px;">No authentication</p>
+                </div>
+                
+                <div class="link-card">
+                    <div class="icon">📊</div>
+                    <h3>Superset</h3>
+                    <p>BI dashboards & visualization</p>
+                    <a href="http://localhost:8088" target="_blank">http://localhost:8088</a>
+                    <p style="font-size: 0.85em; color: #666; margin-top: 10px;">admin / admin</p>
+                </div>
+                
+                <div class="link-card">
+                    <div class="icon">🏷️</div>
+                    <h3>DataHub</h3>
+                    <p>Metadata management & discovery</p>
+                    <a href="http://localhost:3000" target="_blank">http://localhost:3000</a>
+                    <p style="font-size: 0.85em; color: #666; margin-top: 10px;">No authentication</p>
+                </div>
+                
+                <div class="link-card">
+                    <div class="icon">⚙️</div>
+                    <h3>Airflow</h3>
+                    <p>Workflow orchestration</p>
+                    <a href="http://localhost:8081" target="_blank">http://localhost:8081</a>
+                    <p style="font-size: 0.85em; color: #666; margin-top: 10px;">airflow / airflow</p>
+                </div>
+                
+                <div class="link-card">
+                    <div class="icon">📓</div>
+                    <h3>Jupyter</h3>
+                    <p>Notebooks & data exploration</p>
+                    <a href="http://localhost:8888" target="_blank">http://localhost:8888</a>
+                    <p style="font-size: 0.85em; color: #666; margin-top: 10px;">No token required</p>
+                </div>
+            </div>
+        </section>
+        
+        <section>
+            <h2 style="text-align: center; margin-bottom: 40px; color: #00d4ff;">Core Features</h2>
+            <div class="features">
+                <div class="feature">
+                    <h3>📥 Data Ingestion</h3>
+                    <p>Automatic CSV detection, schema validation, and incremental data handling with multilingual support.</p>
+                </div>
+                
+                <div class="feature">
+                    <h3>🏷️ Metadata Catalog</h3>
+                    <p>Centralized metadata management via DataHub with lineage tracking, ownership, and tagging.</p>
+                </div>
+                
+                <div class="feature">
+                    <h3>🔍 SQL Analytics</h3>
+                    <p>Unified SQL interface via Trino for querying all data sources consistently.</p>
+                </div>
+                
+                <div class="feature">
+                    <h3>📈 Visualization</h3>
+                    <p>Create dashboards and ad-hoc reports in Superset from your data.</p>
+                </div>
+                
+                <div class="feature">
+                    <h3>📓 Notebooks</h3>
+                    <p>Jupyter environment for exploratory analysis and custom Python scripts.</p>
+                </div>
+                
+                <div class="feature">
+                    <h3>🔄 Orchestration</h3>
+                    <p>Airflow for scheduling pipelines, data quality checks, and automated workflows.</p>
+                </div>
+            </div>
+        </section>
+        
+        <section class="info-section">
+            <h2>Getting Started</h2>
+            <ul>
+                <li>Check the <code>QUICKSTART.md</code> for step-by-step setup instructions</li>
+                <li>Review <code>ARCHITECTURE_GUIDE.md</code> for technical details</li>
+                <li>See <code>MULTILINGUAL_GUIDE.md</code> for handling Greek, German, French, and English data</li>
+                <li>Open <code>architecture-diagram.html</code> for a visual architecture reference</li>
+            </ul>
+        </section>
+        
+        <section class="info-section">
+            <h2>Data Pipeline</h2>
+            <ul>
+                <li><strong>Upload:</strong> Place CSV files in MinIO <code>/raw/</code> bucket</li>
+                <li><strong>Monitor:</strong> Daemon detects new files automatically (every 60s)</li>
+                <li><strong>Validate:</strong> Schema validation and multilingual normalization</li>
+                <li><strong>Stage:</strong> Validated data moves to <code>/staging/</code></li>
+                <li><strong>Catalog:</strong> Hive metastore tracks table definitions</li>
+                <li><strong>Query:</strong> Access via Trino in Superset or Jupyter</li>
+            </ul>
+        </section>
+        
+        <section class="info-section">
+            <h2>About SURIMI</h2>
+            <ul>
+                <li>Building on the EDITO platform of the European Commission</li>
+                <li>Focus on healthcare data interoperability</li>
+                <li>Support for caregiver and patient management</li>
+                <li>Multilingual data handling (Greek, German, French, English)</li>
+                <li>Privacy-preserving analytics capabilities</li>
+            </ul>
+        </section>
+        
+        <footer>
+            <p><strong>SURIMI DataLab</strong> – Data Infrastructure for Healthcare Interoperability</p>
+            <p style="margin-top: 10px; font-size: 0.9em;">Built on EDITO platform | European Commission</p>
+        </footer>
+    </div>
+</body>
+</html>

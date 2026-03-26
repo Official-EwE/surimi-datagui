@@ -1,0 +1,63 @@
+{
+  "catalogs": [
+    {
+      "user": ".*",
+      "catalog": "system",
+      "allow": "read-only"
+    },
+    {
+      "user": "jovyan",
+      "catalog": "hive",
+      "allow": "read-only"
+    },
+    {
+      "user": ".*",
+      "catalog": "hive",
+      "allow": "all"
+    }
+  ],
+  "tables": [
+    {
+      "user": ".*",
+      "catalog": "system",
+      "schema": "jdbc",
+      "table": ".*",
+      "privileges": ["SELECT"]
+    },
+    {
+      "user": ".*",
+      "catalog": "system",
+      "schema": "metadata",
+      "table": "table_comments",
+      "privileges": ["SELECT"]
+    },
+    {
+      "user": "jovyan",
+      "catalog": "hive",
+      "schema": "default",
+      "table": ".*",
+      "privileges": []
+    },
+    {
+      "user": "jovyan",
+      "catalog": "hive",
+      "schema": "information_schema",
+      "table": ".*",
+      "privileges": []
+    },
+    {
+      "user": "jovyan",
+      "catalog": "hive",
+      "schema": ".*",
+      "table": ".*",
+      "privileges": ["SELECT"]
+    },
+    {
+      "user": ".*",
+      "catalog": "hive",
+      "schema": ".*",
+      "table": ".*",
+      "privileges": ["SELECT", "INSERT", "DELETE", "UPDATE", "OWNERSHIP"]
+    }
+  ]
+}

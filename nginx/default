@@ -1,0 +1,25 @@
+# Default server configuration
+#
+server {
+    listen 80;
+    server_name data.surimi.konnecta.io;
+    return 301 https://$host$request_uri;
+}
+
+server {
+    listen 443 ssl;
+    server_name data.surimi.konnecta.io;
+
+    ssl_certificate /etc/letsencrypt/live/surimi.konnecta.io/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/surimi.konnecta.io/privkey.pem;
+
+    root /var/www/html;
+
+    index index.html index.htm index.nginx-debian.html;
+
+    location / {
+		# First attempt to serve request as file, then
+		# as directory, then fall back to displaying a 404.
+		try_files $uri $uri/ =404;
+	}
+}

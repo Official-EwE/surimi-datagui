@@ -1,0 +1,5 @@
+trino
+sqlalchemy
+s3fs
+pyarrow
+boto3

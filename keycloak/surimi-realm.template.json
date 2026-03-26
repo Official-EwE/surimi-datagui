@@ -1,0 +1,313 @@
+{
+  "realm": "surimi",
+  "displayName": "SURIMI DataLab",
+  "enabled": true,
+  "sslRequired": "none",
+  "registrationAllowed": false,
+  "loginWithEmailAllowed": true,
+  "registrationEmailAsUsername": true,
+  "duplicateEmailsAllowed": false,
+  "resetPasswordAllowed": true,
+  "editUsernameAllowed": false,
+  "bruteForceProtected": false,
+
+  "clients": [
+    {
+      "clientId": "jupyterhub",
+      "name": "JupyterHub",
+      "description": "JupyterHub multi-user notebook server",
+      "enabled": true,
+      "protocol": "openid-connect",
+      "publicClient": false,
+      "secret": "CHANGE_ME_JUPYTERHUB_SECRET",
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": false,
+      "redirectUris": [
+        "http://localhost:8000/hub/oauth_callback",
+        "http://jupyterhub:8000/hub/oauth_callback"
+      ],
+      "webOrigins": [
+        "http://localhost:8000",
+        "http://jupyterhub:8000"
+      ],
+      "defaultClientScopes": [
+        "openid",
+        "profile",
+        "email",
+        "roles"
+      ],
+      "protocolMappers": [
+        {
+          "name": "groups",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-group-membership-mapper",
+          "consentRequired": false,
+          "config": {
+            "full.path": "false",
+            "id.token.claim": "true",
+            "access.token.claim": "true",
+            "claim.name": "groups",
+            "userinfo.token.claim": "true"
+          }
+        }
+      ]
+    },
+    {
+      "clientId": "superset",
+      "name": "Apache Superset",
+      "description": "SURIMI BI dashboards and analytics",
+      "enabled": true,
+      "protocol": "openid-connect",
+      "publicClient": false,
+      "secret": "CHANGE_ME_SUPERSET_SECRET",
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": false,
+      "redirectUris": [
+        "http://localhost:8088/*",
+        "http://superset:8088/*"
+      ],
+      "webOrigins": [
+        "http://localhost:8088",
+        "http://superset:8088"
+      ],
+      "defaultClientScopes": [
+        "profile",
+        "email",
+        "roles"
+      ],
+      "protocolMappers": [
+        {
+          "name": "realm-roles-mapper",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-usermodel-realm-role-mapper",
+          "consentRequired": false,
+          "config": {
+            "multivalued": "true",
+            "claim.name": "roles",
+            "jsonType.label": "String",
+            "access.token.claim": "true",
+            "id.token.claim": "true",
+            "userinfo.token.claim": "true"
+          }
+        }
+      ]
+    },
+    {
+      "clientId": "datahub",
+      "name": "DataHub",
+      "description": "SURIMI metadata management and data discovery",
+      "enabled": true,
+      "protocol": "openid-connect",
+      "publicClient": false,
+      "secret": "CHANGE_ME_DATAHUB_SECRET",
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": true,
+      "serviceAccountsEnabled": false,
+      "redirectUris": [
+        "http://localhost:9002/*",
+        "http://localhost:9002/callback/oidc",
+        "http://datahub-frontend:9002/*",
+        "http://datahub-frontend:9002/callback/oidc"
+      ],
+      "webOrigins": [
+        "http://localhost:9002",
+        "http://datahub-frontend:9002"
+      ],
+      "defaultClientScopes": [
+        "profile",
+        "email",
+        "roles"
+      ],
+      "protocolMappers": [
+        {
+          "name": "realm-roles-mapper",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-usermodel-realm-role-mapper",
+          "consentRequired": false,
+          "config": {
+            "multivalued": "true",
+            "claim.name": "roles",
+            "jsonType.label": "String",
+            "access.token.claim": "true",
+            "id.token.claim": "true",
+            "userinfo.token.claim": "true"
+          }
+        },
+        {
+          "name": "groups-mapper",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-group-membership-mapper",
+          "consentRequired": false,
+          "config": {
+            "full.path": "false",
+            "id.token.claim": "true",
+            "access.token.claim": "true",
+            "claim.name": "groups",
+            "userinfo.token.claim": "true"
+          }
+        }
+      ]
+    }
+  ],
+
+  "roles": {
+    "realm": [
+      {
+        "name": "superset_admin",
+        "description": "Full Superset administration: manage users, datasources, and all content"
+      },
+      {
+        "name": "superset_editor",
+        "description": "Can write SQL queries, create charts and dashboards in Superset"
+      },
+      {
+        "name": "superset_viewer",
+        "description": "Read-only: view published dashboards and charts only (no SQL Lab, no Datasets)"
+      },
+      {
+        "name": "datahub_admin",
+        "description": "Full DataHub administration: manage users, policies, and all metadata"
+      },
+      {
+        "name": "datahub_editor",
+        "description": "Can read and edit metadata: descriptions, glossary terms, tags, ownership"
+      },
+      {
+        "name": "datahub_reader",
+        "description": "Read-only access to DataHub: browse datasets, lineage, and documentation"
+      },
+      {
+        "name": "jupyterhub_admin",
+        "description": "Full JupyterHub administration: manage servers and all users"
+      },
+      {
+        "name": "jupyterhub_user",
+        "description": "Can launch and use a personal Jupyter notebook server"
+      }
+    ]
+  },
+
+  "groups": [
+    {
+      "name": "superset_admins",
+      "realmRoles": ["superset_admin"],
+      "subGroups": []
+    },
+    {
+      "name": "superset_editors",
+      "realmRoles": ["superset_editor"],
+      "subGroups": []
+    },
+    {
+      "name": "superset_viewers",
+      "realmRoles": ["superset_viewer"],
+      "subGroups": []
+    },
+    {
+      "name": "datahub_admins",
+      "realmRoles": ["datahub_admin"],
+      "subGroups": []
+    },
+    {
+      "name": "datahub_editors",
+      "realmRoles": ["datahub_editor"],
+      "subGroups": []
+    },
+    {
+      "name": "datahub_readers",
+      "realmRoles": ["datahub_reader"],
+      "subGroups": []
+    },
+    {
+      "name": "jupyterhub_admins",
+      "realmRoles": ["jupyterhub_admin"],
+      "subGroups": []
+    },
+    {
+      "name": "jupyterhub_users",
+      "realmRoles": ["jupyterhub_user"],
+      "subGroups": []
+    }
+  ],
+
+  "users": [
+    {
+      "username": "admin@example.com",
+      "email": "admin@example.com",
+      "firstName": "Admin",
+      "lastName": "User",
+      "enabled": true,
+      "emailVerified": true,
+      "credentials": [
+        {
+          "type": "password",
+          "value": "CHANGE_ME_ADMIN_PASSWORD",
+          "temporary": true
+        }
+      ],
+      "realmRoles": [
+        "default-roles-surimi",
+        "superset_admin",
+        "datahub_admin",
+        "jupyterhub_admin"
+      ],
+      "groups": [
+        "superset_admins",
+        "datahub_admins",
+        "jupyterhub_admins"
+      ]
+    },
+    {
+      "username": "editor@example.com",
+      "email": "editor@example.com",
+      "firstName": "Editor",
+      "lastName": "User",
+      "enabled": true,
+      "emailVerified": true,
+      "credentials": [
+        {
+          "type": "password",
+          "value": "CHANGE_ME_EDITOR_PASSWORD",
+          "temporary": true
+        }
+      ],
+      "realmRoles": [
+        "superset_editor",
+        "datahub_editor",
+        "jupyterhub_user"
+      ],
+      "groups": [
+        "superset_editors",
+        "datahub_editors",
+        "jupyterhub_users"
+      ]
+    },
+    {
+      "username": "viewer@example.com",
+      "email": "viewer@example.com",
+      "firstName": "Viewer",
+      "lastName": "User",
+      "enabled": true,
+      "emailVerified": true,
+      "credentials": [
+        {
+          "type": "password",
+          "value": "CHANGE_ME_VIEWER_PASSWORD",
+          "temporary": true
+        }
+      ],
+      "realmRoles": [
+        "superset_viewer",
+        "datahub_reader",
+        "jupyterhub_user"
+      ],
+      "groups": [
+        "superset_viewers",
+        "datahub_readers",
+        "jupyterhub_users"
+      ]
+    }
+  ]
+}

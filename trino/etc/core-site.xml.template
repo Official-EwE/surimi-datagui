@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet type="text/xsl" href="configuration.xsl"?>
+<configuration>
+  <property>
+    <name>fs.s3a.endpoint</name>
+    <value>__FS_S3A_ENDPOINT__</value>
+  </property>
+  <property>
+    <name>fs.s3a.access.key</name>
+    <value>__FS_S3A_ACCESS_KEY__</value>
+  </property>
+  <property>
+    <name>fs.s3a.secret.key</name>
+    <value>__FS_S3A_SECRET_KEY__</value>
+  </property>
+  <property>
+    <name>fs.s3a.path.style.access</name>
+    <value>__FS_S3A_PATH_STYLE_ACCESS__</value>
+  </property>
+  <property>
+    <name>fs.s3a.connection.ssl.enabled</name>
+    <value>__FS_S3A_CONNECTION_SSL_ENABLED__</value>
+  </property>
+  <property>
+    <name>fs.s3a.impl</name>
+    <value>org.apache.hadoop.fs.s3a.S3AFileSystem</value>
+  </property>
+</configuration>
